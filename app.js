@@ -1,4 +1,4 @@
-/*
+/sb_publishable_0jHD4_7fN6u_7oRAE9Bc3Q_TL4UOD7m*
  * CineHub configuration:
  * 1. Create a Supabase project.
  * 2. Paste your Project URL and anon/publishable key below.
