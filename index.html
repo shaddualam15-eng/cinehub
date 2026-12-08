@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discover films and find authorized movie downloads on CineHub.">
+  <meta name="theme-color" content="#10131c">
+  <title>CineHub — Discover Movies</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="CineHub home"><span class="brand-mark">C</span> CineHub</a>
+    <nav><a href="#catalog">Explore</a><button id="admin-open" class="button button-outline">Admin</button></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR MOVIE DISCOVERY SPACE</p>
+        <h1>Find your next<br><span>great story.</span></h1>
+        <p class="hero-subtitle">Explore films, browse collections and access downloads shared with permission.</p>
+        <a class="button button-primary" href="#catalog">Explore movies <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="poster poster-back">CINEMA<br><small>THE COLLECTION</small></div>
+        <div class="poster poster-front"><span>CH</span><small>DISCOVER<br>MORE</small></div>
+        <div class="hero-orbit"></div>
+      </div>
+    </section>
+
+    <section id="catalog" class="catalog-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE COLLECTION</p><h2>Explore movies</h2></div>
+        <span id="movie-count" class="muted">Loading…</span>
+      </div>
+      <div class="toolbar">
+        <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search titles, genres or language" autocomplete="off"></label>
+        <select id="category" aria-label="Filter by category">
+          <option value="All">All categories</option>
+          <option>Bollywood</option><option>Hollywood</option><option>South</option>
+          <option>Documentary</option><option>Public domain</option><option>Independent</option>
+        </select>
+      </div>
+      <div id="movie-grid" class="movie-grid" aria-live="polite">
+        <div class="empty-state">Loading the CineHub collection…</div>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="./"><span class="brand-mark">C</span> CineHub</a><p>Only content that you own, are licensed to distribute, or is lawfully available for download.</p><small>© <span id="year"></span> CineHub</small></footer>
+
+  <dialog id="details-dialog" class="dialog">
+    <button class="dialog-close" data-close="details-dialog" aria-label="Close">×</button>
+    <div id="details-content"></div>
+  </dialog>
+
+  <dialog id="admin-dialog" class="dialog admin-dialog">
+    <button class="dialog-close" data-close="admin-dialog" aria-label="Close">×</button>
+    <div id="auth-panel">
+      <p class="eyebrow">CINEHUB MANAGEMENT</p><h2>Admin sign in</h2>
+      <p class="muted">Only accounts explicitly granted admin access can manage the catalog.</p>
+      <form id="login-form" class="stack">
+        <label>Email<input id="admin-email" type="email" required autocomplete="username"></label>
+        <label>Password<input id="admin-password" type="password" required autocomplete="current-password"></label>
+        <button class="button button-primary" type="submit">Sign in</button>
+      </form>
+      <p id="auth-message" class="form-message" role="status"></p>
+    </div>
+    <div id="dashboard" hidden>
+      <div class="section-heading"><div><p class="eyebrow">ADMIN</p><h2>Manage movies</h2></div><button id="logout" class="button button-outline">Sign out</button></div>
+      <form id="movie-form" class="stack">
+        <input id="movie-id" type="hidden">
+        <label>Movie title<input id="movie-title" maxlength="120" required></label>
+        <div class="form-row">
+          <label>Year<input id="movie-year" type="number" min="1888" max="2100"></label>
+          <label>Category<select id="movie-category"><option>Bollywood</option><option>Hollywood</option><option>South</option><option>Documentary</option><option>Public domain</option><option>Independent</option></select></label>
+        </div>
+        <label>Language<input id="movie-language" maxlength="50" placeholder="e.g. Hindi"></label>
+        <label>Poster image URL<input id="movie-poster" type="url" placeholder="https://…" required></label>
+        <label>Description<textarea id="movie-description" rows="3" maxlength="1000"></textarea></label>
+        <label>Authorized download URL<input id="movie-download" type="url" placeholder="https://…"></label>
+        <label class="check-row"><input id="movie-authorized" type="checkbox" required> I confirm I own or have distribution permission for this content.</label>
+        <div class="form-row"><button class="button button-primary" type="submit">Save movie</button><button id="reset-form" class="button button-outline" type="button">Clear</button></div>
+      </form>
+      <h3 class="manage-heading">Existing listings</h3><div id="admin-movies"></div>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
