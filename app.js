@@ -3,7 +3,7 @@
  * 1. Create a Supabase project.
  * 2. Paste your Project URL and anon/publishable key below.
  * Never paste a service_role/secret key into this public file.
- */
+ 
 const SUPABASE_URL = "https://gzjnyjeecbrgfbotjmty.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_0jHD4_7fN6u_7oRAE9Bc3Q_TL4UOD7m";
 
