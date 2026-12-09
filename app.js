@@ -4,8 +4,8 @@
  * 2. Paste your Project URL and anon/publishable key below.
  * Never paste a service_role/secret key into this public file.
  */
-const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL_HERE";
-const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY_HERE";
+const SUPABASE_URL = "https://gzjnyjeecbrgfbotjmty.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_0jHD4_7fN6u_7oRAE9Bc3Q_TL4UOD7m";
 
 const hasConfig = SUPABASE_URL.startsWith("https://") &&
   !SUPABASE_URL.includes("PASTE_") &&
